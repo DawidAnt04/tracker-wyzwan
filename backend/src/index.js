@@ -5,9 +5,10 @@ import { prisma } from "./db.js";
 
 const app = express();
 const port = process.env.PORT || 4000;
+const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:3000").split(",");
 
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.get("/health", async (req, res) => {
