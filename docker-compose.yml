@@ -20,6 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql://tracker:tracker@db:5432/tracker
       PORT: 4000
+            JWT_SECRET: local-docker-secret
     ports:
       - "4000:4000"
     depends_on:
