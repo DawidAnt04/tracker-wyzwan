@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import healthRouter from "./routes/health.js";
 import authRouter from "./routes/auth.js";
+import adminRouter from "./routes/admin.js";
 
 const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:3000").split(",");
 
@@ -14,5 +15,6 @@ app.use(express.json());
 
 app.use("/health", healthRouter);
 app.use("/auth", authRouter);
+app.use("/admin", adminRouter);
 
 export default app;

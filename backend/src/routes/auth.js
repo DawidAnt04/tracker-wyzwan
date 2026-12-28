@@ -2,13 +2,11 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { prisma } from "../db.js";
 import { createToken } from "../lib/token.js";
+import { publicUser } from "../lib/users.js";
+import { requireAuth } from "../middleware/auth.js";
 import { registerSchema, loginSchema } from "../validation/authSchemas.js";
 
 const router = Router();
-
-function publicUser(user) {
-  return { id: user.id, email: user.email, name: user.name, role: user.role };
-}
 
 router.post("/register", async (req, res) => {
   const result = registerSchema.safeParse(req.body);
@@ -48,6 +46,10 @@ router.post("/login", async (req, res) => {
   }
 
   res.json({ token: createToken(user), user: publicUser(user) });
+});
+
+router.get("/me", requireAuth, (req, res) => {
+  res.json({ user: publicUser(req.user) });
 });
 
 export default router;
