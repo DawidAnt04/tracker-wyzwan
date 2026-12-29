@@ -10,3 +10,7 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Nieprawidłowy adres e-mail"),
   password: z.string().min(1, "Podaj hasło"),
 });
+
+export const googleSchema = z.object({
+  credential: z.string().min(1, "Brak danych logowania Google"),
+});
