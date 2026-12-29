@@ -74,3 +74,12 @@ button:disabled {
   color: #c00;
   margin: 0;
 }
+
+.google-login {
+  margin-bottom: 8px;
+}
+
+.divider {
+  color: #777;
+  margin: 8px 0 16px;
+}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import GoogleButton from "@/components/GoogleButton";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -35,6 +36,8 @@ export default function LoginPage() {
   return (
     <main>
       <h1>Logowanie</h1>
+      <GoogleButton />
+      <p className="divider">lub</p>
       <form onSubmit={handleSubmit} className="form">
         <label>
           E-mail

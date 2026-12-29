@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiFetch, getToken } from "@/lib/api";
 
 const AuthContext = createContext(null);
@@ -28,15 +28,15 @@ export function AuthProvider({ children }) {
     loadUser();
   }, []);
 
-  function login(token, userData) {
+  const login = useCallback((token, userData) => {
     localStorage.setItem("token", token);
     setUser(userData);
-  }
+  }, []);
 
-  function logout() {
+  const logout = useCallback(() => {
     localStorage.removeItem("token");
     setUser(null);
-  }
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, loading, login, logout }}>
