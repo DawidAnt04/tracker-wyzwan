@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -24,7 +25,9 @@ export default function Home() {
   return (
     <main>
       <h1>Tracker wyzwań</h1>
-      <p>{status}</p>
+      <p>Twórz wyzwania, dołączaj do innych i codziennie dziel się postępami.</p>
+      <Link href="/challenges" className="button">Przeglądaj wyzwania</Link>
+      <p className="muted">{status}</p>
     </main>
   );
 }

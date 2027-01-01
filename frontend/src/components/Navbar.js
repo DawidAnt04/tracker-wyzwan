@@ -8,7 +8,10 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link href="/" className="logo">Tracker wyzwań</Link>
+      <div className="nav-links">
+        <Link href="/" className="logo">Tracker wyzwań</Link>
+        <Link href="/challenges">Wyzwania</Link>
+      </div>
       <div className="nav-links">
         {loading ? null : user ? (
           <>
