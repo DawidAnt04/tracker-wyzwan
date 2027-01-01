@@ -1,11 +1,15 @@
 import { prisma } from "../db.js";
 import { verifyToken } from "../lib/token.js";
 
-export async function requireAuth(req, res, next) {
+function readToken(req) {
   const header = req.headers.authorization || "";
   const [type, token] = header.split(" ");
+  return type === "Bearer" && token ? token : null;
+}
 
-  if (type !== "Bearer" || !token) {
+export async function requireAuth(req, res, next) {
+  const token = readToken(req);
+  if (!token) {
     return res.status(401).json({ error: "Wymagane logowanie" });
   }
 
@@ -22,6 +26,21 @@ export async function requireAuth(req, res, next) {
   }
 
   req.user = user;
+  next();
+}
+
+export async function optionalAuth(req, res, next) {
+  const token = readToken(req);
+  if (!token) return next();
+
+  try {
+    const payload = verifyToken(token);
+    const user = await prisma.user.findUnique({ where: { id: payload.sub } });
+    if (user && !user.isBlocked) req.user = user;
+  } catch {
+    req.user = undefined;
+  }
+
   next();
 }
 
