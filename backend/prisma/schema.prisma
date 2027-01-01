@@ -14,17 +14,58 @@ enum Role {
   ADMIN
 }
 
+enum Category {
+  SPORT
+  LEARNING
+  READING
+  HEALTH
+  PERSONAL
+  OTHER
+}
+
 model User {
-  id           String    @id @default(uuid()) @db.Uuid
-  email        String    @unique
-  passwordHash String?   @map("password_hash")
-  googleId     String?   @unique @map("google_id")
-  name         String
-  role         Role      @default(USER)
-  premiumUntil DateTime? @map("premium_until")
-  isBlocked    Boolean   @default(false) @map("is_blocked")
-  createdAt    DateTime  @default(now()) @map("created_at")
-  updatedAt    DateTime  @updatedAt @map("updated_at")
+  id             String        @id @default(uuid()) @db.Uuid
+  email          String        @unique
+  passwordHash   String?       @map("password_hash")
+  googleId       String?       @unique @map("google_id")
+  name           String
+  role           Role          @default(USER)
+  premiumUntil   DateTime?     @map("premium_until")
+  isBlocked      Boolean       @default(false) @map("is_blocked")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  challenges     Challenge[]
+  participations Participant[]
 
   @@map("users")
+}
+
+model Challenge {
+  id           String        @id @default(uuid()) @db.Uuid
+  title        String
+  description  String?
+  category     Category
+  durationDays Int           @map("duration_days")
+  startDate    DateTime      @map("start_date") @db.Date
+  creatorId    String        @map("creator_id") @db.Uuid
+  creator      User          @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  participants Participant[]
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@index([category, createdAt])
+  @@index([createdAt])
+  @@map("challenges")
+}
+
+model Participant {
+  challengeId String    @map("challenge_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt    DateTime  @default(now()) @map("joined_at")
+
+  @@id([challengeId, userId])
+  @@index([userId])
+  @@map("participants")
 }
